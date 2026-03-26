@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather App — skycast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>sky<span>cast</span></h1>
+      <p>Real‑time weather, anywhere.</p>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search city... e.g. Manila, Tokyo" />
+      <button class="search-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+      </button>
+    </div>
+
+    <!-- Use location -->
+    <button class="location-btn" id="locationBtn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      Use my location
+    </button>
+
+    <!-- Unit toggle -->
+    <div class="unit-toggle">
+      <button id="celsiusBtn" class="active">°C</button>
+      <button id="fahrenheitBtn">°F</button>
+    </div>
+
+    <!-- Error -->
+    <div class="error-msg" id="errorMsg"></div>
+
+    <!-- Skeleton -->
+    <div class="skeleton" id="skeleton">
+      <div class="sk-card">
+        <div class="sk-line w70"></div>
+        <div class="sk-line w40"></div>
+        <div class="sk-line big"></div>
+        <div class="sk-line w90"></div>
+        <div class="sk-line w70"></div>
+      </div>
+      <div class="sk-card">
+        <div class="sk-line w40"></div>
+        <div class="sk-line w90"></div>
+        <div class="sk-line w70"></div>
+        <div class="sk-line w90"></div>
+        <div class="sk-line w70"></div>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card" id="mainCard">
+      <div class="city-row">
+        <div>
+          <div class="city-name" id="cityName"></div>
+          <div class="city-meta" id="cityMeta"></div>
+        </div>
+        <div class="local-time">
+          <div class="time" id="localTime"></div>
+          <div class="date" id="localDate"></div>
+        </div>
+      </div>
+
+      <div class="temp-row">
+        <div class="weather-icon" id="weatherIcon"></div>
+        <div>
+          <div class="temp" id="tempValue"></div>
+          <div class="feels" id="feelsLike"></div>
+        </div>
+      </div>
+
+      <div class="condition-text" id="conditionText"></div>
+      <hr />
+
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="humidity">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Wind</div>
+          <div class="stat-value" id="wind">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="visibility">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="pressure">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5-Day Forecast -->
+    <div class="forecast-card" id="forecastCard">
+      <div class="forecast-title">5‑day forecast</div>
+      <div id="forecastList"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      Powered by <a href="https://www.weatherapi.com" target="_blank">WeatherAPI</a> · built by gabbygab
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
